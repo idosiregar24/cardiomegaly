@@ -5,11 +5,7 @@
  */
 
 const envApiUrl = import.meta.env.VITE_API_BASE_URL?.trim();
-export const BASE_URL =
-  envApiUrl ||
-  (typeof window !== 'undefined' && window.location.hostname === 'cardiomegaly.idosiregar.my.id'
-    ? window.location.origin
-    : 'https://idosiregar2-cardiomegaly-backend.hf.space');
+export const BASE_URL = envApiUrl || 'https://idosiregar2-cardiomegaly-backend.hf.space';
 export const LOCAL_URL = 'http://localhost:5000';
 
 const DEFAULT_CONFIG = {
