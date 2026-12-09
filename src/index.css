@@ -1,61 +1,37 @@
 @import "tailwindcss";
 
 /* ============================================================
-   GOOGLE WHITE — MEDICAL DESIGN SYSTEM
-   Primary: #1A73E8  |  Text: #202124  |  Border: #DADCE0
+   CARDIOMEGALY — SAAS CLINICAL STYLE SYSTEM (MEDICAL BLUE)
+   Tokens from .claude/STYLE_GUIDE.md
    ============================================================ */
 @theme {
-  /* ── Core Brand ── */
-  --color-primary:           #1A73E8;
-  --color-primary-hover:     #1558B0;
-  --color-primary-light:     #E8F0FE;
-  --color-primary-mid:       #4285F4;
+  --color-primary:         #2563EB;
+  --color-primary-hover:   #1D4ED8;
+  --color-primary-soft:    #EFF6FF;
 
-  /* ── Surfaces ── */
-  --color-surface:           #FFFFFF;
-  --color-surface-alt:       #F8F9FA;
-  --color-surface-hover:     #F1F3F4;
-  --color-surface-active:    #E8F0FE;
+  --color-surface:         #FFFFFF;
+  --color-surface-subtle:  #F6F8FB;
+  --color-surface-raised:  #ECF2FA;
 
-  /* ── Text ── */
-  --color-text-primary:      #202124;
-  --color-text-secondary:    #5F6368;
-  --color-text-tertiary:     #80868B;
+  --color-text-primary:    #111827;
+  --color-text-secondary:  #4B5565;
+  --color-text-muted:      #6B7487;
 
-  /* ── Borders ── */
-  --color-border:            #DADCE0;
-  --color-border-light:      #E8EAED;
+  --color-border:          rgba(17, 24, 39, 0.08);
 
-  /* ── Semantic ── */
-  --color-success:           #1E8E3E;
-  --color-success-bg:        #E6F4EA;
-  --color-success-border:    #A8D5B5;
-  --color-error:             #D93025;
-  --color-error-bg:          #FCE8E6;
-  --color-error-border:      #F5C6C3;
-  --color-warning:           #F9AB00;
-  --color-warning-bg:        #FEF7E0;
-  --color-warning-border:    #FDE68A;
-  --color-info:              #1A73E8;
-  --color-info-bg:           #E8F0FE;
-  --color-info-border:       #AECBFA;
+  --color-success:         #15803D;
+  --color-success-bg:      #ECFDF3;
+  --color-error:           #B91C1C;
+  --color-error-bg:        #FEF2F2;
+  --color-warning:         #B45309;
+  --color-warning-bg:      #FFFBEB;
 
-  /* ── Typography ── */
-  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-sans:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* ============================================================
-   BASE RESET
-   ============================================================ */
 @layer base {
-  .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    font-family: 'Material Symbols Outlined';
-    display: inline-block;
-    vertical-align: middle;
-  }
-
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -64,326 +40,211 @@
 
   body {
     background-color: #FFFFFF;
-    color: #202124;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #111827;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
   }
 
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
   ::selection {
-    background: rgba(26, 115, 232, 0.14);
-    color: #1A73E8;
+    background: rgba(37, 99, 235, 0.14);
+    color: #111827;
   }
 }
 
-/* ============================================================
-   TYPOGRAPHY
-   ============================================================ */
-.font-display  { font-family: 'Hanken Grotesk', system-ui, sans-serif; }
-.font-body     { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-
-/* ============================================================
-   GOOGLE-STYLE COMPONENT UTILITIES
-   ============================================================ */
-
-/* Subtle dot pattern */
-.pattern-bg {
-  background-image: radial-gradient(#DADCE0 0.8px, transparent 0.8px);
-  background-size: 24px 24px;
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Google card */
-.g-card {
-  background: #FFFFFF;
-  border: 1px solid #DADCE0;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08), 0 1px 2px rgba(60, 64, 67, 0.04);
-  transition: box-shadow 0.25s cubic-bezier(0.2, 0, 0, 1);
-}
-.g-card:hover {
-  box-shadow: 0 4px 12px rgba(60, 64, 67, 0.12), 0 2px 6px rgba(60, 64, 67, 0.06);
-}
-.g-card-lift:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(60, 64, 67, 0.12), 0 3px 8px rgba(60, 64, 67, 0.06);
+/* Atmospheric Sky-Blue Backdrop for Hero (clean white top, soft sky-blue mist behind rising window) */
+.hero-mist-bg {
+  background:
+    radial-gradient(48% 42% at 14% 62%, rgba(147, 197, 253, 0.45) 0%, rgba(147, 197, 253, 0) 72%),
+    radial-gradient(48% 42% at 86% 62%, rgba(147, 197, 253, 0.45) 0%, rgba(147, 197, 253, 0) 72%),
+    radial-gradient(80% 55% at 50% 68%, rgba(191, 219, 254, 0.6) 0%, rgba(239, 246, 255, 0.35) 55%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 38%, #EBF3FF 74%, #FFFFFF 100%);
 }
 
-/* Glass card (nav/header) */
-.glass-header {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid #DADCE0;
+.card-mist-bg {
+  background: radial-gradient(120% 100% at 88% 8%, #E0EDFF 0%, #F4F8FD 58%, #FFFFFF 100%);
 }
 
-/* Nav active (sidebar) */
-.nav-active {
-  background: #E8F0FE;
-  color: #1A73E8;
-  border-left: 3px solid #1A73E8;
+/* Subtle Interactive Card Hover */
+.interactive-card {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.interactive-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.22);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.06);
 }
 
-/* ============================================================
-   GOOGLE BUTTON STYLES
-   ============================================================ */
-.g-btn-primary {
-  background: #1A73E8;
+/* Pill CTAs (Hero & Navbar) */
+.pill-btn-primary {
+  background: #2563EB;
   color: #FFFFFF;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 14px;
-  border-radius: 8px;
-  border: none;
+  border-radius: 9999px;
+  border: 1px solid #1D4ED8;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
-  box-shadow: 0 1px 3px rgba(26, 115, 232, 0.3);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pill-btn-primary:hover {
+  background: #1D4ED8;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+}
+.pill-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.pill-btn-dark {
+  background: #111827;
+  color: #FFFFFF;
+  font-weight: 500;
+  font-size: 13px;
+  border-radius: 9999px;
+  border: 1px solid #111827;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pill-btn-dark:hover {
+  background: #1F2937;
+}
+.pill-btn-dark:active {
+  transform: scale(0.98);
+}
+
+.pill-btn-secondary {
+  background: #FFFFFF;
+  color: #111827;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pill-btn-secondary:hover {
+  background: #ECF2FA;
+  border-color: rgba(37, 99, 235, 0.24);
+}
+.pill-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Standard App Buttons (8px radius inside product window & forms) */
+.g-btn-primary {
+  background: #2563EB;
+  color: #FFFFFF;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #1D4ED8;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .g-btn-primary:hover {
-  background: #1558B0;
-  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.4);
-  transform: translateY(-1px);
+  background: #1D4ED8;
 }
-.g-btn-primary:active { transform: scale(0.98); }
+.g-btn-primary:active {
+  transform: scale(0.98);
+}
 
 .g-btn-secondary {
   background: #FFFFFF;
-  color: #1A73E8;
-  font-weight: 600;
+  color: #111827;
+  font-weight: 500;
   font-size: 14px;
   border-radius: 8px;
-  border: 1.5px solid #DADCE0;
+  border: 1px solid rgba(17, 24, 39, 0.14);
   cursor: pointer;
-  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .g-btn-secondary:hover {
-  background: #F8F9FA;
-  border-color: #1A73E8;
+  background: #ECF2FA;
+  border-color: rgba(37, 99, 235, 0.24);
+}
+.g-btn-secondary:active {
+  transform: scale(0.98);
 }
 
-.g-btn-outlined-blue {
-  background: transparent;
-  color: #1A73E8;
-  border: 1.5px solid #1A73E8;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.g-btn-outlined-blue:hover {
-  background: #E8F0FE;
-}
-
-/* ============================================================
-   FORM CONTROLS
-   ============================================================ */
-.g-input {
-  width: 100%;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.875rem;
-  background-color: #FFFFFF;
-  border: 1.5px solid #DADCE0;
-  border-radius: 8px;
-  outline: none;
-  font-family: 'Inter', sans-serif;
-  color: #202124;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.g-input:focus {
-  border-color: #1A73E8;
-  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
-}
-.g-input:hover:not(:focus) {
-  border-color: #80868B;
-}
-
-/* Legacy alias */
-.input-field {
-  width: 100%;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.875rem;
-  background-color: #FFFFFF;
-  border: 1.5px solid #DADCE0;
-  border-radius: 8px;
-  outline: none;
-  font-family: 'Inter', sans-serif;
-  color: #202124;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.input-field:focus {
-  border-color: #1A73E8;
-  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
-}
-
-/* ============================================================
-   STATUS BADGES
-   ============================================================ */
+/* Status Badges */
 .badge-success {
-  background-color: #E6F4EA;
-  color: #1E7E34;
-  border: 1px solid #A8D5B5;
-  font-weight: 600;
+  background-color: #ECFDF3;
+  color: #15803D;
+  border: 1px solid rgba(22, 163, 74, 0.22);
+  font-weight: 500;
 }
 .badge-danger {
-  background-color: #FCE8E6;
-  color: #C5221F;
-  border: 1px solid #F5C6C3;
-  font-weight: 600;
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid rgba(220, 38, 38, 0.22);
+  font-weight: 500;
 }
 .badge-warning {
-  background-color: #FEF7E0;
-  color: #9B6D00;
-  border: 1px solid #FDE68A;
-  font-weight: 600;
+  background-color: #FFFBEB;
+  color: #B45309;
+  border: 1px solid rgba(180, 83, 9, 0.22);
+  font-weight: 500;
 }
 .badge-info {
-  background-color: #E8F0FE;
-  color: #1558B0;
-  border: 1px solid #AECBFA;
-  font-weight: 600;
+  background-color: #EFF6FF;
+  color: #2563EB;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  font-weight: 500;
 }
 
-/* ============================================================
-   TABLE
-   ============================================================ */
-.table-row-hover:hover {
-  background-color: #F8F9FA;
-}
-
-/* ============================================================
-   SCROLLBAR — Google Minimal
-   ============================================================ */
-::-webkit-scrollbar          { width: 5px; height: 5px; }
-::-webkit-scrollbar-track    { background: transparent; }
-::-webkit-scrollbar-thumb    { background: #DADCE0; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #80868B; }
-
-/* ============================================================
-   ANIMATIONS
-   ============================================================ */
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(17, 24, 39, 0.16); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(17, 24, 39, 0.28); }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.animate-fade-in { animation: fade-in 0.5s ease both; }
-
-@keyframes fade-slide-up {
-  from { opacity: 0; transform: translateY(28px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-slide-up { animation: fade-slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in {
+  animation: fade-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 @keyframes scale-in {
-  from { opacity: 0; transform: scale(0.94); }
+  from { opacity: 0; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1); }
 }
-.animate-scale-in { animation: scale-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-@keyframes slide-in-bottom {
-  from { opacity: 0; transform: translateY(40px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.animate-slide-in-bottom { animation: slide-in-bottom 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-@keyframes bar-grow {
-  from { transform: scaleY(0); transform-origin: bottom; }
-  to   { transform: scaleY(1); transform-origin: bottom; }
-}
-.animate-bar          { animation: bar-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.animate-bar-delay-1  { animation-delay: 0.1s; }
-.animate-bar-delay-2  { animation-delay: 0.2s; }
-
-/* Scanner line */
-@keyframes scan {
-  0%, 100% { top: 14%; }
-  50%       { top: 82%; }
-}
-@keyframes pp-scan {
-  0%, 100% { top: 14%; }
-  50%       { top: 83%; }
-}
-.pp-scan-line { animation: pp-scan 2.8s ease-in-out infinite; }
-
-/* Flowchart animated arrows */
-.flowchart-arrow { stroke-dasharray: 8; animation: dash 1s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -16; } }
-
-/* Progress shimmer (Google Blue) */
-@keyframes progress-shimmer {
-  from { background-position: -200% center; }
-  to   { background-position: 200% center; }
-}
-.progress-shimmer {
-  background: linear-gradient(90deg, #1A73E8 0%, #4285F4 40%, #34A8E0 60%, #1A73E8 100%);
-  background-size: 200% 100%;
-  animation: progress-shimmer 2s linear infinite;
+.animate-scale-in {
+  animation: scale-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Shimmer loading */
-@keyframes shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-.animate-shimmer {
-  background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
-  background-size: 200% 100%;
-  animation: shimmer 1.8s linear infinite;
-}
-
-/* Pulse ring (Google Blue) */
-@keyframes pulse-ring {
-  0%   { box-shadow: 0 0 0 0 rgba(26,115,232,0.25); }
-  70%  { box-shadow: 0 0 0 10px rgba(26,115,232,0); }
-  100% { box-shadow: 0 0 0 0 rgba(26,115,232,0); }
-}
-.animate-pulse-ring { animation: pulse-ring 2s ease infinite; }
-
-/* Number count-up visual hint */
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.animate-count-up { animation: count-up 0.5s ease both; }
-
-/* ============================================================
-   LANDING PAGE SPECIFIC
-   ============================================================ */
-.pp-hover-lift {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.pp-hover-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 40px rgba(60, 64, 67, 0.14) !important;
-}
-
-.pattern-dots {
-  background-image: radial-gradient(circle, rgba(26,115,232,0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* ============================================================
-   CARD HOVER (legacy)
-   ============================================================ */
-.card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(60, 64, 67, 0.1);
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
 }

@@ -1,14 +1,9 @@
 /**
  * TranslationContext.jsx
  * Lightweight i18n engine — no external library.
- *
- * Usage:
- *   const { t, lang, toggleLang } = useTranslation();
- *   t('key')            → translated string
- *   t('key', {n: 42})  → string with variable interpolation: "{n}" → "42"
  */
 
-import React, { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import id from '../locales/id';
 import en from '../locales/en';
 
@@ -25,25 +20,28 @@ export function TranslationProvider({ children }) {
     }
   });
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const toggleLang = useCallback(() => {
     setLang(prev => {
       const next = prev === 'id' ? 'en' : 'id';
-      try { localStorage.setItem('app_lang', next); } catch {}
+      try {
+        localStorage.setItem('app_lang', next);
+      } catch {
+        // Ignore storage write failure in restricted contexts
+      }
       return next;
     });
   }, []);
 
-  /** Translate a key, with optional variable substitution.
-   *  e.g. t('db_total', { n: 128 }) → "dari 128 total pemeriksaan tersimpan"
-   */
   const t = useCallback((key, vars = {}) => {
     const dict = dictionaries[lang] || dictionaries.id;
     let str = dict[key];
     if (str === undefined) {
-      // Fallback to the other language, then to the key itself
       str = dictionaries[lang === 'id' ? 'en' : 'id'][key] ?? key;
     }
-    // Replace {variable} placeholders
     if (vars && typeof str === 'string') {
       Object.entries(vars).forEach(([k, v]) => {
         str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
@@ -59,6 +57,7 @@ export function TranslationProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useTranslation() {
   const ctx = useContext(TranslationContext);
   if (!ctx) throw new Error('useTranslation must be used inside <TranslationProvider>');

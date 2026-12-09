@@ -6,6 +6,7 @@ Input: 256×256 RGB | Output: 2 kelas (Normal / Kardiomegali)
 """
 
 import os
+import time
 import cv2
 import base64
 import numpy as np
@@ -15,11 +16,11 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 
-# CORS: Izinkan frontend Vercel & localhost development
+# CORS: Izinkan frontend produksi & localhost development
 # Set CORS_ORIGINS di HF Spaces Secrets jika ingin membatasi domain
 _cors_origins = os.environ.get(
     "CORS_ORIGINS",
-    "https://cardiomegaly.vercel.app,https://cardiomegaly-inky.vercel.app,http://localhost:5173,http://localhost:3000"
+    "https://cardiomegaly.idosiregar.my.id,http://cardiomegaly.idosiregar.my.id,https://cardiomegaly.vercel.app,https://cardiomegaly-inky.vercel.app,http://localhost:5173,http://localhost:5174,http://localhost:3000"
 ).split(",")
 CORS(app, origins=_cors_origins, supports_credentials=False)
 
@@ -184,6 +185,7 @@ def scan_thorax():
         img_array = np.expand_dims(img_resized.astype(np.float32), axis=0)
 
         # B. Prediksi
+        t_start = time.perf_counter()
         predictions = model.predict(img_array, verbose=0)[0]
         pred_class = int(np.argmax(predictions))
         prediction_prob = float(predictions[pred_class])
@@ -196,6 +198,7 @@ def scan_thorax():
 
         # C. Grad-CAM Generation
         heatmap = make_gradcam_heatmap(img_array, model, GRADCAM_LAYER_NAME)
+        inference_ms = (time.perf_counter() - t_start) * 1000.0
 
         gradcam_base64_url = None
 
@@ -233,6 +236,7 @@ def scan_thorax():
                 # Persentase per-kelas (untuk disimpan di database scan_results)
                 "normal_percentage": round(normal_pct, 2),
                 "cardiomegaly_percentage": round(cardiomegaly_pct, 2),
+                "inference_ms": round(inference_ms, 1),
                 "url_visualisasi_gradcam": gradcam_base64_url,
                 "model_info": {
                     "nama": model.name,
@@ -249,6 +253,16 @@ def scan_thorax():
         if os.path.exists(temp_img_path):
             os.remove(temp_img_path)
         return jsonify({"status": "error", "message": f"Gagal memproses: {str(e)}"}), 500
+
+
+@app.route('/health', methods=['GET'])
+def health_check():
+    """Health check endpoint untuk monitoring server & cold-start."""
+    return jsonify({
+        "status": "ok",
+        "model": model.name,
+        "gradcam_ready": GRADCAM_LAYER_NAME is not None
+    }), 200
 
 
 @app.route('/api/v1/model-info', methods=['GET'])
