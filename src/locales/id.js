@@ -24,11 +24,6 @@ const id = {
   hero_cta_primary: 'Coba live demo',
   hero_cta_secondary: 'Cara kerja',
 
-  chip_model: 'DenseNet121 CNN',
-  chip_gradcam: 'Grad-CAM Heatmap',
-  chip_input: '256×256 RGB',
-  chip_audit: 'Supabase Audit',
-
   stack_label: 'Studi kasus klinis dan ekosistem teknologi teruji',
 
   // Thorax Scanner

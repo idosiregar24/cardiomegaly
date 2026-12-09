@@ -24,11 +24,6 @@ const en = {
   hero_cta_primary: 'Try live demo',
   hero_cta_secondary: 'How it works',
 
-  chip_model: 'DenseNet121 CNN',
-  chip_gradcam: 'Grad-CAM Heatmap',
-  chip_input: '256×256 RGB',
-  chip_audit: 'Supabase Audit',
-
   stack_label: 'Clinical case study & verified open-source stack',
 
   // Thorax Scanner

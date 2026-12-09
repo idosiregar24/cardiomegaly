@@ -107,25 +107,7 @@ function HomeShowcase() {
         </div>
 
         {/* Rising Interactive Product Window */}
-        <div id="demo" className="relative max-w-5xl mx-auto mt-12 sm:mt-14 scroll-mt-20">
-          <div className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[rgba(17,24,39,0.08)] shadow-[0_6px_18px_rgba(17,24,39,0.06)] text-xs font-medium text-[#111827] absolute -top-9 left-10 no-print">
-            <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
-            {t('chip_model')}
-          </div>
-          <div className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[rgba(17,24,39,0.08)] shadow-[0_6px_18px_rgba(17,24,39,0.06)] text-xs font-medium text-[#111827] absolute -top-9 right-10 no-print">
-            <span className="w-2 h-2 rounded-full bg-[#15803D]" />
-            {t('chip_gradcam')}
-          </div>
-
-          <div className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[rgba(17,24,39,0.08)] shadow-[0_6px_18px_rgba(17,24,39,0.06)] text-xs font-mono-num text-[#4B5565] whitespace-nowrap absolute top-28 right-full mr-4 z-10 no-print">
-            <span className="w-2 h-2 rounded-full bg-[#B45309]" />
-            {t('chip_input')}
-          </div>
-          <div className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[rgba(17,24,39,0.08)] shadow-[0_6px_18px_rgba(17,24,39,0.06)] text-xs font-mono-num text-[#4B5565] whitespace-nowrap absolute top-28 left-full ml-4 z-10 no-print">
-            <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-            {t('chip_audit')}
-          </div>
-
+        <div id="demo" className="relative max-w-5xl mx-auto mt-10 sm:mt-12 scroll-mt-20">
           <div className="animate-fade-in">
             <ThoraxScanner
               initialResult={activeResult}
