@@ -40,6 +40,10 @@ const id = {
   scan_reset: 'Reset',
   scan_analyze: 'Jalankan analisis',
   scan_processing: 'Memproses model',
+  scan_step_1: 'Mengirim citra & normalisasi 256×256 RGB...',
+  scan_step_2: 'Menjalankan inferensi model DenseNet121...',
+  scan_step_3: 'Menyusun peta atensi Grad-CAM...',
+  scan_processing_note: 'Terhubung ke backend inferensi Hugging Face Spaces',
 
   scan_quick_title: 'Sampel cepat',
   scan_quick_sub: 'Gunakan citra bawaan untuk menguji model tanpa unggah file',

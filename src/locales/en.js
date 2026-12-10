@@ -39,7 +39,11 @@ const en = {
   scan_patient_age_ph: '36',
   scan_reset: 'Reset',
   scan_analyze: 'Run analysis',
-  scan_processing: 'Running inference',
+  scan_processing: 'Processing model',
+  scan_step_1: 'Sending & normalizing 256×256 RGB image...',
+  scan_step_2: 'Running DenseNet121 inference...',
+  scan_step_3: 'Generating Grad-CAM attention map...',
+  scan_processing_note: 'Connected to Hugging Face Spaces inference backend',
 
   scan_quick_title: 'Quick samples',
   scan_quick_sub: 'Load a built-in chest radiograph to test the model right away',

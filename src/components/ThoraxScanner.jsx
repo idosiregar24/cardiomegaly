@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   FileEdit,
+  Loader2,
   Printer,
   RotateCcw,
   Upload,
@@ -50,24 +51,45 @@ const normalizeResult = (response, fallbackPatientId) => {
   };
 };
 
-function FileDropzone({ filePreview, selectedFile, dragActive, inputRef, onDrop, onDrag, onFile, onRemove, t }) {
+function FileDropzone({
+  filePreview,
+  selectedFile,
+  dragActive,
+  isAnalyzing,
+  processingStep,
+  inputRef,
+  onDrop,
+  onDrag,
+  onFile,
+  onRemove,
+  t,
+}) {
+  const stepKeys = ['scan_step_1', 'scan_step_2', 'scan_step_3'];
+  const currentStepText = t(stepKeys[processingStep % stepKeys.length]);
+
   return (
     <div
-      onClick={() => inputRef.current?.click()}
-      onDragEnter={onDrag}
-      onDragOver={onDrag}
-      onDragLeave={onDrag}
-      onDrop={onDrop}
-      className={`flex min-h-[296px] cursor-pointer items-center justify-center rounded-xl border border-dashed p-6 transition-colors duration-150 ${
-        dragActive
-          ? 'border-[#2563EB] bg-[#EFF6FF]'
-          : 'border-[rgba(17,24,39,0.16)] bg-[#F6F8FB] hover:border-[rgba(37,99,235,0.32)] hover:bg-[#ECF2FA]'
+      onClick={() => {
+        if (!isAnalyzing) inputRef.current?.click();
+      }}
+      onDragEnter={isAnalyzing ? undefined : onDrag}
+      onDragOver={isAnalyzing ? undefined : onDrag}
+      onDragLeave={isAnalyzing ? undefined : onDrag}
+      onDrop={isAnalyzing ? undefined : onDrop}
+      aria-busy={isAnalyzing}
+      className={`flex min-h-[296px] items-center justify-center rounded-xl border border-dashed p-6 transition-colors duration-150 ${
+        isAnalyzing
+          ? 'cursor-wait border-[rgba(37,99,235,0.4)] bg-[#F5F9FF]'
+          : dragActive
+            ? 'cursor-pointer border-[#2563EB] bg-[#EFF6FF]'
+            : 'cursor-pointer border-[rgba(17,24,39,0.16)] bg-[#F6F8FB] hover:border-[rgba(37,99,235,0.32)] hover:bg-[#ECF2FA]'
       }`}
     >
       <input
         ref={inputRef}
         type="file"
         accept="image/png,image/jpeg,image/jpg"
+        disabled={isAnalyzing}
         onChange={(event) => onFile(event.target.files?.[0])}
         className="hidden"
       />
@@ -81,21 +103,63 @@ function FileDropzone({ filePreview, selectedFile, dragActive, inputRef, onDrop,
           <p className="mt-1 text-xs text-[#6B7487]">{t('scan_drop_sub')}</p>
         </div>
       ) : (
-        <div className="text-center">
-          <div className="mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-xl border border-[rgba(17,24,39,0.12)] bg-[#090D14]">
-            {filePreview && <img src={filePreview} alt={t('res_xray')} className="max-h-full max-w-full object-contain" />}
+        <div className="text-center w-full max-w-sm">
+          <div className={`relative mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-xl border bg-[#090D14] transition-colors ${
+            isAnalyzing ? 'border-[#2563EB] shadow-[0_0_0_3px_rgba(37,99,235,0.14)]' : 'border-[rgba(17,24,39,0.12)]'
+          }`}>
+            {filePreview && (
+              <img
+                src={filePreview}
+                alt={t('res_xray')}
+                className={`max-h-full max-w-full object-contain transition-opacity duration-300 ${isAnalyzing ? 'opacity-85' : 'opacity-100'}`}
+              />
+            )}
+
+            {isAnalyzing && (
+              <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                {/* Corner alignment brackets */}
+                <span className="absolute top-2 left-2 h-3 w-3 border-t-2 border-l-2 border-[#60A5FA]" />
+                <span className="absolute top-2 right-2 h-3 w-3 border-t-2 border-r-2 border-[#60A5FA]" />
+                <span className="absolute bottom-2 left-2 h-3 w-3 border-b-2 border-l-2 border-[#60A5FA]" />
+                <span className="absolute bottom-2 right-2 h-3 w-3 border-b-2 border-r-2 border-[#60A5FA]" />
+
+                {/* Sweeping vertical scan beam */}
+                <div className="animate-xray-scan absolute inset-x-0 flex flex-col items-center">
+                  <div className="h-[2px] w-full bg-[#60A5FA] shadow-[0_0_12px_3px_rgba(59,130,246,0.75)]" />
+                  <div className="h-8 w-full bg-gradient-to-b from-[rgba(59,130,246,0.22)] to-transparent" />
+                </div>
+              </div>
+            )}
           </div>
-          <p className="mt-3 max-w-sm truncate text-xs font-medium text-[#111827] font-mono-num">{selectedFile.name}</p>
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              onRemove();
-            }}
-            className="mt-2 rounded-lg border border-[rgba(220,38,38,0.22)] bg-[#FEF2F2] px-3 py-1.5 text-xs font-medium text-[#B91C1C] hover:bg-[#FEE2E2] transition-colors cursor-pointer"
-          >
-            {t('scan_remove')}
-          </button>
+
+          <p className="mt-3 truncate text-xs font-medium text-[#111827] font-mono-num">{selectedFile.name}</p>
+
+          {isAnalyzing ? (
+            <div className="mt-3 mx-auto max-w-xs space-y-2 animate-fade-in">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#DBEAFE]">
+                <div className="animate-indeterminate-bar h-full w-2/5 rounded-full bg-[#2563EB]" />
+              </div>
+              <div className="flex items-center justify-center gap-2 text-xs font-medium text-[#1D4ED8]">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3B82F6] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2563EB]" />
+                </span>
+                <span>{currentStepText}</span>
+              </div>
+              <p className="text-[11px] text-[#6B7487]">{t('scan_processing_note')}</p>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onRemove();
+              }}
+              className="mt-2 rounded-lg border border-[rgba(220,38,38,0.22)] bg-[#FEF2F2] px-3 py-1.5 text-xs font-medium text-[#B91C1C] hover:bg-[#FEE2E2] transition-colors cursor-pointer"
+            >
+              {t('scan_remove')}
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -326,9 +390,18 @@ export default function ThoraxScanner({ initialResult = null, onClearInitialResu
   const [finalDiagnosis, setFinalDiagnosis] = useState('Normal');
   const [validatedBy, setValidatedBy] = useState(() => t('res_valid_default_doc'));
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [processingStep, setProcessingStep] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
   const [showLowConfidenceModal, setShowLowConfidenceModal] = useState(false);
+
+  useEffect(() => {
+    if (!isAnalyzing) return undefined;
+    const timer = window.setInterval(() => {
+      setProcessingStep((prev) => (prev + 1) % 3);
+    }, 2200);
+    return () => window.clearInterval(timer);
+  }, [isAnalyzing]);
 
   useEffect(() => () => {
     if (filePreview) URL.revokeObjectURL(filePreview);
@@ -418,6 +491,7 @@ export default function ThoraxScanner({ initialResult = null, onClearInitialResu
       return;
     }
 
+    setProcessingStep(0);
     setIsAnalyzing(true);
 
     try {
@@ -606,12 +680,13 @@ export default function ThoraxScanner({ initialResult = null, onClearInitialResu
               )}
 
               <div className="mt-auto pt-5 flex gap-2.5">
-                <Button type="button" variant="secondary" onClick={resetWorkflow}>
+                <Button type="button" variant="secondary" disabled={isAnalyzing} onClick={resetWorkflow}>
                   <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                   {t('scan_reset')}
                 </Button>
-                <Button type="submit" disabled={isAnalyzing || !selectedFile || !patientIdentifier.trim()} className="flex-1">
-                  {isAnalyzing ? t('scan_processing') : t('scan_analyze')}
+                <Button type="submit" disabled={isAnalyzing || !selectedFile || !patientIdentifier.trim()} className="flex-1 whitespace-nowrap !px-3 !text-[13px]">
+                  {isAnalyzing && <Loader2 className="w-4 h-4 animate-spin shrink-0" strokeWidth={1.75} />}
+                  <span>{isAnalyzing ? t('scan_processing') : t('scan_analyze')}</span>
                 </Button>
               </div>
             </section>
@@ -627,8 +702,9 @@ export default function ThoraxScanner({ initialResult = null, onClearInitialResu
                     <button
                       key={sample.key}
                       type="button"
+                      disabled={isAnalyzing}
                       onClick={() => handleLoadSample(sample)}
-                      className="rounded-lg border border-[rgba(17,24,39,0.12)] bg-[#F6F8FB] hover:bg-[#ECF2FA] px-3 py-1.5 text-xs font-medium text-[#111827] cursor-pointer transition-colors"
+                      className="rounded-lg border border-[rgba(17,24,39,0.12)] bg-[#F6F8FB] hover:bg-[#ECF2FA] px-3 py-1.5 text-xs font-medium text-[#111827] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       {sample.label}
                     </button>
@@ -640,6 +716,8 @@ export default function ThoraxScanner({ initialResult = null, onClearInitialResu
                 filePreview={filePreview}
                 selectedFile={selectedFile}
                 dragActive={dragActive}
+                isAnalyzing={isAnalyzing}
+                processingStep={processingStep}
                 inputRef={fileInputRef}
                 onDrop={handleDrop}
                 onDrag={handleDrag}
