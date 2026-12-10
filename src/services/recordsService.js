@@ -6,6 +6,21 @@ const RECORDS_API_BASE = (import.meta.env.VITE_RECORDS_API_URL || '').trim().rep
 
 const apiUrl = (path) => `${RECORDS_API_BASE}${path}`;
 
+const parseJsonResponse = async (response, fallbackLabel) => {
+  const rawText = await response.text();
+  try {
+    return JSON.parse(rawText);
+  } catch {
+    const trimmed = rawText.trim();
+    if (trimmed.startsWith('<')) {
+      throw new Error(
+        `Endpoint /records-api belum terhubung ke SQLite (HTTP ${response.status} HTML). Jalankan deploy/install-nginx.sh di Home Server.`
+      );
+    }
+    throw new Error(`${fallbackLabel} (HTTP ${response.status})`);
+  }
+};
+
 const fileToDataUrl = (file) =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -38,7 +53,7 @@ export const uploadClassificationImage = async (imageFile, patientIdentifier) =>
     }),
   });
 
-  const payload = await response.json();
+  const payload = await parseJsonResponse(response, 'Upload gagal');
   if (!response.ok || payload.status !== 'success') {
     throw new Error(payload.message || `Upload failed (${response.status})`);
   }
@@ -76,7 +91,7 @@ export const insertClassificationLogAfterReview = async (payload) => {
     body: JSON.stringify(payload),
   });
 
-  const result = await response.json();
+  const result = await parseJsonResponse(response, 'Gagal menyimpan log');
   if (!response.ok || result.status !== 'success') {
     throw new Error(result.message || `Failed to save log (${response.status})`);
   }
@@ -90,7 +105,7 @@ export const insertClassificationLogAfterReview = async (payload) => {
  */
 export const fetchHistoryFromSql = async () => {
   const response = await fetch(apiUrl('/records-api/logs'), { method: 'GET' });
-  const result = await response.json();
+  const result = await parseJsonResponse(response, 'Gagal memuat riwayat');
   if (!response.ok || result.status !== 'success') {
     throw new Error(result.message || `Failed to fetch logs (${response.status})`);
   }
@@ -107,7 +122,7 @@ export const deleteLogFromSql = async (id) => {
   const response = await fetch(apiUrl(`/records-api/logs/${encodeURIComponent(id)}`), {
     method: 'DELETE',
   });
-  const result = await response.json();
+  const result = await parseJsonResponse(response, 'Gagal menghapus log');
   if (!response.ok || result.status !== 'success') {
     throw new Error(result.message || `Failed to delete log (${response.status})`);
   }
