@@ -14,7 +14,7 @@ import { BASE_URL, getApiConfig, scanThorax } from '../services/api';
 import {
   insertClassificationLogAfterReview,
   uploadClassificationImage,
-} from '../services/supabaseService';
+} from '../services/recordsService';
 import { GButton as Button, GModal as MedicalModal, GBadge as StatusBadge } from './medical/ClinicalUI';
 import { useTranslation } from '../lib/TranslationContext';
 import sampleNormalImg from '../assets/Dataset Normal & Kardiomegalitas/Normal.JPG';
@@ -467,6 +467,7 @@ export default function ThoraxScanner({ initialResult = null, onClearInitialResu
         validated_at: new Date().toISOString(),
       });
 
+      window.dispatchEvent(new CustomEvent('cardiomegaly:logs-updated'));
       resetWorkflow();
     } catch (err) {
       console.error(err);

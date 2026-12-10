@@ -24,3 +24,5 @@ fi
 "$NGINX" -s reload
 echo "Nginx reloaded for cardiomegaly.idosiregar.my.id"
 curl -sI -H "Host: cardiomegaly.idosiregar.my.id" http://127.0.0.1:80 | head -n 5
+curl -s  -H "Host: cardiomegaly.idosiregar.my.id" http://127.0.0.1:80/records-api/health
+echo ""

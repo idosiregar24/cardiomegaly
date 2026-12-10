@@ -60,7 +60,7 @@ const en = {
   scan_err_file: 'Upload an X-Ray image or choose a quick sample first.',
   scan_err_api: 'Inference failed. Ensure the Flask backend is running and check API Settings.',
   scan_err_doctor: 'Reviewing clinician name is required.',
-  scan_err_save: 'Failed to save log to Supabase.',
+  scan_err_save: 'Failed to save log to the SQL database.',
 
   // Result Panel & Detail View
   res_back: 'Back to form',
@@ -91,7 +91,7 @@ const en = {
   res_valid_match: 'Matches model prediction',
   res_valid_corrected: 'Overridden by clinician',
   res_save_btn: 'Save validation log & start new scan',
-  res_saving_btn: 'Saving to Supabase',
+  res_saving_btn: 'Saving to SQLite',
 
   res_saved_detail: 'Stored examination detail',
   res_valid_log: 'Validation log',
@@ -134,7 +134,7 @@ const en = {
   cap2_cta: 'Test new sample',
 
   cap3_title: 'Medical record audit log',
-  cap3_desc: 'Every prediction, confidence score, and clinician sign-off is stored in Supabase.',
+  cap3_desc: 'Every prediction, confidence score, and clinician sign-off is stored in the Home Server SQLite database.',
   cap3_card_title: 'Scan Logs',
   cap3_log_review: 'Needs review · 68.2%',
 
@@ -146,7 +146,7 @@ const en = {
   cap4_row1_badge: '86.5% Acc',
   cap4_row2_name: 'Grad-CAM Attention',
   cap4_row2_badge: 'Heatmap',
-  cap4_row3_name: 'Supabase Audit Log',
+  cap4_row3_name: 'SQLite Audit Log',
   cap4_row3_badge: 'Real-Time',
 
   // Metrics & Evaluation
@@ -172,13 +172,13 @@ const en = {
   wf_s2_title: 'Run DenseNet121 & Grad-CAM',
   wf_s2_desc: 'The model computes class probabilities and renders a cardiac attention heatmap.',
   wf_s3_title: 'Validate & save report',
-  wf_s3_desc: 'Confirm or override the prediction, print a PDF report, and log to Supabase.',
+  wf_s3_desc: 'Confirm or override the prediction, print a PDF report, and save to SQLite.',
 
   // Analytics & Medical Records
-  an_pill: 'Supabase analytics',
+  an_pill: 'SQLite analytics',
   an_title: 'Analytics & medical records',
   an_sub: 'Examination summary and clinician validation ({rate}% agreed across {total} logs)',
-  an_fallback: 'Supabase is unreachable in this session — showing local clinical sample logs for preview.',
+  an_fallback: 'Home Server SQLite API is unavailable in this session — showing sample clinical logs for preview.',
   an_fallback_badge: 'Demo preview',
 
   db_metric_total: 'Total scans',
@@ -211,7 +211,7 @@ const en = {
   an_col_conf: 'Confidence',
   an_col_status: 'Status',
   an_col_action: 'Action',
-  an_loading: 'Loading records from Supabase',
+  an_loading: 'Loading records from SQLite',
   an_unvalidated: 'Pending review',
   an_detail: 'Details',
   an_delete_confirm: 'Delete this medical record?',
@@ -226,7 +226,7 @@ const en = {
   team_sub: 'Developed by Information Systems researchers at Politeknik Caltex Riau for the RSJ Tampan Riau clinical case study',
   team_skill_label: 'Core stack',
   team_p1_role: 'Lead Full-Stack & ML Integration',
-  team_p1_desc: 'Architected the web interface, Flask + TensorFlow (DenseNet121 & Grad-CAM) inference API, Supabase schema, and Docker deployment.',
+  team_p1_desc: 'Architected the web interface, Flask + TensorFlow (DenseNet121 & Grad-CAM) inference API, SQL database schema, and Docker deployment.',
   team_p2_role: 'Data & Model Evaluation Analyst',
   team_p2_desc: 'Curated the chest X-Ray dataset, analyzed clinical cardiomegaly patterns, and evaluated CNN classification metrics.',
 

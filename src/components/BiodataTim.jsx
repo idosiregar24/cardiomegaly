@@ -13,7 +13,7 @@ export default function BiodataTim() {
       role: t('team_p1_role'),
       focus: 'Architecture · Grad-CAM API',
       desc: t('team_p1_desc'),
-      stack: ['React', 'Tailwind CSS', 'Flask', 'TensorFlow', 'Supabase', 'Docker'],
+      stack: ['React', 'Tailwind CSS', 'Flask', 'TensorFlow', 'SQLite 3', 'Docker'],
       avatar: idoAvatar,
       Icon: Code2,
       mist: true,

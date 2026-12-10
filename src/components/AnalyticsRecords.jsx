@@ -5,7 +5,7 @@ import {
 } from 'recharts';
 import { ArrowDown, ArrowUp, ChevronsUpDown, Search, Trash2 } from 'lucide-react';
 import Reveal from './Reveal';
-import { deleteLogFromSupabase, fetchHistoryFromSupabase } from '../services/supabaseService';
+import { deleteLogFromSql, fetchHistoryFromSql } from '../services/recordsService';
 import { GMetricCard as MetricCard, GBadge as StatusBadge } from './medical/ClinicalUI';
 import { useTranslation } from '../lib/TranslationContext';
 
@@ -147,9 +147,9 @@ export default function AnalyticsRecords({ onViewDetail }) {
       setLoading(true);
       setUsingFallback(false);
       const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Supabase timeout')), 3500)
+        setTimeout(() => reject(new Error('SQL API timeout')), 3500)
       );
-      const rows = await Promise.race([fetchHistoryFromSupabase(), timeoutPromise]);
+      const rows = await Promise.race([fetchHistoryFromSql(), timeoutPromise]);
       setLogs(rows);
     } catch (err) {
       console.error(err);
@@ -162,7 +162,11 @@ export default function AnalyticsRecords({ onViewDetail }) {
 
   useEffect(() => {
     const timer = setTimeout(loadData, 0);
-    return () => clearTimeout(timer);
+    window.addEventListener('cardiomegaly:logs-updated', loadData);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('cardiomegaly:logs-updated', loadData);
+    };
   }, [loadData]);
 
   const handleDelete = async (id, e) => {
@@ -173,7 +177,7 @@ export default function AnalyticsRecords({ onViewDetail }) {
         return;
       }
       try {
-        await deleteLogFromSupabase(id);
+        await deleteLogFromSql(id);
         await loadData();
       } catch {
         alert(t('an_delete_err'));

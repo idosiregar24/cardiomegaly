@@ -60,7 +60,7 @@ const id = {
   scan_err_file: 'Unggah citra X-Ray atau pilih sampel cepat terlebih dahulu.',
   scan_err_api: 'Analisis gagal diproses. Periksa status server backend di Pengaturan API.',
   scan_err_doctor: 'Nama dokter pemeriksa wajib diisi.',
-  scan_err_save: 'Pencatatan ke Supabase gagal.',
+  scan_err_save: 'Pencatatan ke database SQL gagal.',
 
   // Result Panel & Detail View
   res_back: 'Kembali ke form',
@@ -91,7 +91,7 @@ const id = {
   res_valid_match: 'Sesuai dengan prediksi model',
   res_valid_corrected: 'Dikoreksi oleh dokter',
   res_save_btn: 'Simpan log validasi & analisis baru',
-  res_saving_btn: 'Menyimpan ke Supabase',
+  res_saving_btn: 'Menyimpan ke SQLite',
 
   res_saved_detail: 'Detail pemeriksaan tersimpan',
   res_valid_log: 'Log validasi',
@@ -134,7 +134,7 @@ const id = {
   cap2_cta: 'Uji sampel baru',
 
   cap3_title: 'Audit rekam medis',
-  cap3_desc: 'Riwayat hasil scan, skor keyakinan, dan keputusan pemeriksa tersimpan di Supabase.',
+  cap3_desc: 'Riwayat hasil scan, skor keyakinan, dan keputusan pemeriksa tersimpan di database SQLite Home Server.',
   cap3_card_title: 'Log Pemeriksaan',
   cap3_log_review: 'Perlu review · 68.2%',
 
@@ -146,7 +146,7 @@ const id = {
   cap4_row1_badge: '86.5% Acc',
   cap4_row2_name: 'Grad-CAM Attention',
   cap4_row2_badge: 'Heatmap',
-  cap4_row3_name: 'Supabase Audit Log',
+  cap4_row3_name: 'SQLite Audit Log',
   cap4_row3_badge: 'Real-Time',
 
   // Metrics & Evaluation
@@ -172,13 +172,13 @@ const id = {
   wf_s2_title: 'Inferensi DenseNet121 & Grad-CAM',
   wf_s2_desc: 'Model menghitung probabilitas dua kelas dan memetakan heatmap atensi jantung.',
   wf_s3_title: 'Validasi & simpan laporan',
-  wf_s3_desc: 'Konfirmasi atau koreksi hasil prediksi, cetak PDF, dan catat ke Supabase.',
+  wf_s3_desc: 'Konfirmasi atau koreksi hasil prediksi, cetak PDF, dan simpan ke database SQLite.',
 
   // Analytics & Medical Records
-  an_pill: 'Supabase analytics',
+  an_pill: 'SQLite analytics',
   an_title: 'Analytics dan rekam medis',
   an_sub: 'Ringkasan pemeriksaan dan validasi dokter ({rate}% tervalidasi dari {total} total)',
-  an_fallback: 'Supabase belum terhubung pada sesi ini — menampilkan sampel log klinis untuk pratinjau.',
+  an_fallback: 'API database SQLite Home Server belum aktif pada sesi ini — menampilkan sampel log klinis.',
   an_fallback_badge: 'Demo preview',
 
   db_metric_total: 'Total pemeriksaan',
@@ -211,7 +211,7 @@ const id = {
   an_col_conf: 'Keyakinan',
   an_col_status: 'Status',
   an_col_action: 'Aksi',
-  an_loading: 'Memuat data dari Supabase',
+  an_loading: 'Memuat data dari database SQLite',
   an_unvalidated: 'Belum divalidasi',
   an_detail: 'Detail',
   an_delete_confirm: 'Hapus rekam medis ini?',
@@ -226,7 +226,7 @@ const id = {
   team_sub: 'Dikembangkan oleh peneliti Sistem Informasi Politeknik Caltex Riau untuk studi kasus klinis RSJ Tampan Riau',
   team_skill_label: 'Kompetensi teknis',
   team_p1_role: 'Lead Full-Stack & ML Integration',
-  team_p1_desc: 'Merancang arsitektur aplikasi web, integrasi Flask + TensorFlow (DenseNet121 & Grad-CAM), skema Supabase, dan deployment container.',
+  team_p1_desc: 'Merancang arsitektur aplikasi web, integrasi Flask + TensorFlow (DenseNet121 & Grad-CAM), skema database SQL, dan deployment container.',
   team_p2_role: 'Data & Model Evaluation Analyst',
   team_p2_desc: 'Mengkurasi dataset citra thorax, menganalisis karakteristik klinis kardiomegali, dan mengevaluasi performa klasifikasi CNN.',
 

@@ -1,6 +1,6 @@
 # Cardiomegaly — Chest X-Ray Screening (DenseNet121 + Grad-CAM)
 
-A full-stack **Clinical Decision Support** web application for automated **Cardiomegaly** screening from chest X-Ray radiographs, featuring **DenseNet121** deep learning classification, **Grad-CAM** visual explainability, **human-in-the-loop** physician validation, and real-time analytics backed by **Supabase**.
+A full-stack **Clinical Decision Support** web application for automated **Cardiomegaly** screening from chest X-Ray radiographs, featuring **DenseNet121** deep learning classification, **Grad-CAM** visual explainability, **human-in-the-loop** physician validation, and persistent clinical analytics backed by **SQLite 3** on Home Server.
 
 > **Medical Disclaimer:** This system is a research and clinical decision support prototype. Model predictions and Grad-CAM heatmaps are intended to assist clinical review and do not replace formal diagnosis by a licensed radiologist or physician.
 
@@ -11,7 +11,7 @@ A full-stack **Clinical Decision Support** web application for automated **Cardi
 - **Real-Time Chest X-Ray Inference (`DenseNet121`):** Classifies `256×256` RGB thorax radiographs into `Normal` or `Kardiomegali` with per-class probability scores and measured inference latency (`inference_ms`).
 - **Explainable AI with Grad-CAM:** Generates an overlaid `COLORMAP_JET` attention heatmap targeting the final convolutional layer (`conv5_block16_2_conv`) inside `densenet121` so clinicians can inspect which anatomical regions drove the prediction.
 - **1-Click Demo Samples:** Includes built-in sample chest X-Ray images (`Normal` and `Cardiomegaly`) in the scanner workspace so reviewers can test end-to-end inference and Grad-CAM immediately without needing local radiographs.
-- **Human-in-the-Loop Clinical Validation:** Clinicians can confirm or override the AI prediction, record examiner notes, print/export a formatted PDF report, and persist audit logs to Supabase (`classification_logs`).
+- **Human-in-the-Loop Clinical Validation:** Clinicians can confirm or override the AI prediction, record examiner notes, print/export a formatted PDF report, and persist audit logs to **SQLite 3** (`classification_logs`).
 - **Live Clinical Analytics Dashboard:** Displays real-time examination totals, finding distribution, physician agreement rates, monthly trends, and searchable medical record history.
 - **Bilingual UI (ID / EN) & Configurable Inference Endpoint:** Switch seamlessly between Indonesian and English, and toggle between a local Flask server and the cloud Hugging Face Spaces deployment via the **Settings** panel.
 
@@ -23,7 +23,7 @@ A full-stack **Clinical Decision Support** web application for automated **Cardi
 flowchart LR
     UI["React + Vite Frontend<br/>(Tailwind CSS v4 · Recharts)"] -->|"POST /api/v1/scan-thorax<br/>(multipart/form-data)"| API["Flask + TensorFlow API<br/>(DenseNet121 + Grad-CAM)"]
     API -->|"Prediction + Base64 Grad-CAM<br/>+ inference_ms"| UI
-    UI -->|"X-Ray Storage + Audit Logs<br/>(classification_logs)"| DB["Supabase<br/>(PostgreSQL + Storage)"]
+    UI -->|"X-Ray Uploads + Audit Logs<br/>(/records-api)"| DB["Home Server SQLite 3<br/>(server/db_server.py)"]
 ```
 
 ### Tech Stack
@@ -33,7 +33,7 @@ flowchart LR
 | **Frontend** | React 19, Vite, Tailwind CSS v4, Recharts, `@supabase/supabase-js` |
 | **Backend API** | Python 3.11, Flask, Flask-CORS, OpenCV (`opencv-python-headless`), Gunicorn |
 | **Deep Learning** | TensorFlow / Keras (`DenseNet121_Cardiomegali_HighRes_v2`, `cnn_kardiomegali_256px.keras`) |
-| **Database & Storage** | Supabase (PostgreSQL `classification_logs` + Storage bucket) |
+| **Database & Storage** | SQLite 3 + local X-Ray upload store (`server/db_server.py`) |
 | **Container / Cloud** | Docker (`python:3.11-slim` on port `7860` for Hugging Face Spaces) |
 
 ---
@@ -59,10 +59,14 @@ flowchart LR
 │   │   ├── BiodataTim.jsx            # Contributor profiles & roles
 │   │   └── Footer.jsx                # Pre-footer CTA, clinical disclaimer & architecture links
 │   ├── locales/                      # Bilingual dictionaries (id.js, en.js)
-│   └── services/
-│       ├── api.js                    # Flask inference & model-info client
-│       ├── supabaseClient.js         # Supabase client initialization
-│       └── supabaseService.js        # Storage upload & classification_logs CRUD
+│   ├── services/
+│   │   ├── api.js                    # Flask inference & model-info client
+│   │   └── recordsService.js         # SQLite 3 medical records & upload client
+├── server/
+│   └── db_server.py                  # Stdlib Python SQLite 3 REST API (port 3010)
+├── deploy/
+│   ├── cardiomegaly.idosiregar.my.id.conf  # Nginx vhost (static dist + /records-api proxy)
+│   └── install-nginx.sh              # Idempotent aaPanel Nginx installer
 ├── .env.example                      # Environment variable template
 ├── index.html
 ├── package.json
@@ -106,9 +110,10 @@ python backend/tests/test_api.py
 ### 2. Frontend (React + Vite)
 
 ```bash
-cp .env.example .env
-# Fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env
+# Optional: start the local SQLite 3 audit-log API (port 3010)
+python server/db_server.py
 
+# In another terminal, start the frontend
 npm install
 npm run dev
 ```

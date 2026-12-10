@@ -232,7 +232,7 @@ export function CapabilitiesBento() {
               <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#4B5565]">
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Cpu className="w-3.5 h-3.5" strokeWidth={1.5} /> DenseNet121</span>
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Eye className="w-3.5 h-3.5" strokeWidth={1.5} /> Grad-CAM</span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Database className="w-3.5 h-3.5" strokeWidth={1.5} /> Supabase</span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Database className="w-3.5 h-3.5" strokeWidth={1.5} /> SQLite 3</span>
               </div>
             </div>
 
@@ -278,7 +278,7 @@ export function StaggeredMetrics() {
     { label: 'DenseNet121', Icon: Cpu },
     { label: 'Grad-CAM',    Icon: Eye },
     { label: 'Flask API',   Icon: Server },
-    { label: 'Supabase',    Icon: Database },
+    { label: 'SQLite 3',    Icon: Database },
   ];
 
   return (

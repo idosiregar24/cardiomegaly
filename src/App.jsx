@@ -43,11 +43,12 @@ const STACK_LOGOS = [
     ),
   },
   {
-    name: 'Supabase',
+    name: 'SQLite 3',
     renderIcon: () => (
       <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
-        <path fill="#3ECF8E" d="M13.352 21.843c-.562.707-1.696.32-1.71-.584l-.197-11.27h8.842c1.6 0 2.49 1.855 1.495 3.108l-8.43 8.746z" />
-        <path fill="#249361" d="M10.648 2.157c.562-.707 1.696-.32 1.71.584l.087 11.27H3.713c-1.6 0-2.49-1.855-1.495-3.108l8.43-8.746z" />
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="#2563EB" fillOpacity="0.18" stroke="#2563EB" strokeWidth="1.6" />
+        <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5" fill="none" stroke="#2563EB" strokeWidth="1.6" />
+        <path d="M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12" fill="none" stroke="#2563EB" strokeWidth="1.6" />
       </svg>
     ),
   },

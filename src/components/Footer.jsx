@@ -12,7 +12,7 @@ const MODEL_SPECS = [
 const STACK_ITEMS = [
   'React 19 + Vite',
   'Flask + TensorFlow',
-  'Supabase PostgreSQL',
+  'SQLite 3 (Home Server)',
   'Docker Container',
 ];
 

@@ -42,3 +42,6 @@ cardiomegaly-backend/
 # Model files lama (tidak digunakan di production)
 backend/cnn_kardiomegali_best.h5
 backend/cnn_kardiomegali_final_3kelas_new.h5
+
+# Home Server SQLite runtime data & uploads
+data/
