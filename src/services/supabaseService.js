@@ -1,5 +1,12 @@
 import { supabase } from './supabaseClient';
 
+const requireSupabase = () => {
+  if (!supabase) {
+    throw new Error('Supabase is not configured in this deployment.');
+  }
+  return supabase;
+};
+
 // ============================================================
 // FITUR 1: Simpan hasil klasifikasi ke tabel scan_results
 // ============================================================
@@ -27,7 +34,7 @@ export const logScanResult = async (patientId, normalPct, cardiomegalyPct, gradc
       throw new Error('logScanResult: argumen wajib tidak lengkap (patientId, normalPct, cardiomegalyPct).');
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await requireSupabase()
       .from('scan_results')
       .insert([
         {
@@ -58,7 +65,7 @@ export const logScanResult = async (patientId, normalPct, cardiomegalyPct, gradc
  */
 export const fetchScanHistory = async () => {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await requireSupabase()
       .from('scan_results')
       .select('*')
       .order('timestamp', { ascending: false });
@@ -79,7 +86,7 @@ export const fetchScanHistory = async () => {
  */
 export const deleteScanResult = async (id) => {
   try {
-    const { error } = await supabase
+    const { error } = await requireSupabase()
       .from('scan_results')
       .delete()
       .eq('id', id);
@@ -110,7 +117,7 @@ export const logClassificationResult = async (patientId, imageUrl, prediction, c
       throw new Error('Missing required arguments for logging classification result.');
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await requireSupabase()
       .from('classification_logs')
       .insert([
         {
@@ -151,12 +158,13 @@ export const uploadClassificationImage = async (imageFile, patientIdentifier) =>
     throw new Error('Missing imageFile or patientIdentifier for image upload.');
   }
 
+  const client = requireSupabase();
   const bucket = import.meta.env.VITE_SUPABASE_XRAY_BUCKET || 'classification-images';
   const extension = imageFile.name.split('.').pop()?.toLowerCase() || 'jpg';
   const safePatientId = patientIdentifier.replace(/[^a-zA-Z0-9_-]/g, '-');
   const filePath = `${safePatientId}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
 
-  const { error: uploadError } = await supabase.storage
+  const { error: uploadError } = await client.storage
     .from(bucket)
     .upload(filePath, imageFile, {
       cacheControl: '3600',
@@ -166,7 +174,7 @@ export const uploadClassificationImage = async (imageFile, patientIdentifier) =>
 
   if (uploadError) throw uploadError;
 
-  const { data } = supabase.storage.from(bucket).getPublicUrl(filePath);
+  const { data } = client.storage.from(bucket).getPublicUrl(filePath);
   if (!data?.publicUrl) {
     throw new Error('Supabase Storage did not return a public URL.');
   }
@@ -241,7 +249,8 @@ export const insertClassificationLogAfterReview = async (payload) => {
   });
 
   try {
-    const { data, error } = await supabase
+    const client = requireSupabase();
+    const { data, error } = await client
       .from('classification_logs')
       .insert([rowWithOptional])
       .select()
@@ -260,7 +269,7 @@ export const insertClassificationLogAfterReview = async (payload) => {
     const hasAnyOptional = maybePatientName !== null || maybePatientAge !== null;
 
     if (hasAnyOptional && looksLikeMissingColumn) {
-      const { data, error } = await supabase
+      const { data, error } = await requireSupabase()
         .from('classification_logs')
         .insert([baseRow])
         .select()
@@ -289,7 +298,7 @@ export const validateClassificationResult = async (logId, isCorrect, doctorId) =
       throw new Error('Missing required arguments for validating classification result.');
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await requireSupabase()
       .from('classification_logs')
       .update({
         doctor_validation: isCorrect,
@@ -318,7 +327,7 @@ export const validateClassificationResult = async (logId, isCorrect, doctorId) =
  */
 export const fetchHistoryFromSupabase = async () => {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await requireSupabase()
       .from('classification_logs')
       .select('*')
       .order('created_at', { ascending: false });
@@ -365,7 +374,7 @@ export const fetchHistoryFromSupabase = async () => {
 export const deleteLogFromSupabase = async (id) => {
   try {
     if (!id) throw new Error('Missing ID for deleting log.');
-    const { error } = await supabase
+    const { error } = await requireSupabase()
       .from('classification_logs')
       .delete()
       .eq('id', id);
@@ -385,7 +394,7 @@ export const deleteLogFromSupabase = async (id) => {
  */
 export const fetchStatsFromSupabase = async () => {
   try {
-    const { data: allLogs, error } = await supabase
+    const { data: allLogs, error } = await requireSupabase()
       .from('classification_logs')
       .select('id, ai_prediction, doctor_validation, created_at, patient_identifier');
 
